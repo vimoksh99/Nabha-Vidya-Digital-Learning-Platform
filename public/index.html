@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nabha Vidya — Digital Learning Platform for Rural Scholars</title>
+  <meta name="description" content="Bilingual, offline-ready digital learning platform for rural school students in Nabha, Patiala." />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Top Heritage Navigation -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#overview" class="brand" id="brand-home">
+          <div class="brand-crest" aria-hidden="true">NV</div>
+          <div>
+            <div class="brand-title">Nabha Vidya</div>
+            <div class="brand-sub">ਨਾਭਾ ਵਿੱਦਿਆ · Rural Digital Academy</div>
+          </div>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <button class="nav-pill active" data-view="overview" data-i18n="navOverview">Overview</button>
+          <button class="nav-pill" data-view="courses" data-i18n="navCourses">Curriculum</button>
+          <button class="nav-pill" data-view="activities" data-i18n="navActivities">Activity Lab</button>
+          <button class="nav-pill" data-view="assessments" data-i18n="navAssessments">Assessments</button>
+          <button class="nav-pill" data-view="progress" data-i18n="navProgress">Progress</button>
+          <button class="nav-pill" data-view="educator" id="nav-educator" data-i18n="navEducator">Educator Studio</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="offline-pill" id="network-status" title="Rural Offline Sync Status">
+            <span class="status-dot online"></span>
+            <span id="network-label">Online</span>
+            <button id="sync-queue-btn" class="sync-mini-btn hidden" title="Sync queued offline progress">Sync (0)</button>
+          </div>
+
+          <select id="lang-switcher" class="lang-select" aria-label="Select Language">
+            <option value="en">EN · English</option>
+            <option value="pa">PA · ਪੰਜਾਬੀ</option>
+            <option value="hi">HI · हिन्दी</option>
+          </select>
+
+          <div id="user-badge-area"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Workspace -->
+    <main id="main-content" class="main-container"></main>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card auth-modal-card">
+      <button class="modal-close" id="close-auth-modal" aria-label="Close">&times;</button>
+      <div class="auth-header">
+        <span class="eyebrow">Nabha Cluster Portal</span>
+        <h2 id="auth-modal-title">Sign In to Nabha Vidya</h2>
+        <p class="muted">Access bilingual lessons, offline bundles, and verified progress certificates.</p>
+      </div>
+
+      <div class="quick-demo-box">
+        <div class="quick-demo-label">Instant Demo Accounts (1-Click Login)</div>
+        <div class="quick-demo-grid">
+          <button type="button" class="demo-chip" data-demo-email="simran@nabhavidya.in" data-demo-pass="Nabha@2026">
+            <strong>Simranpreet</strong><span>Student · Class 8</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo-email="harpreet@nabhavidya.in" data-demo-pass="Nabha@2026">
+            <strong>Harpreet</strong><span>Student · Class 9</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo-email="gurpreet.teacher@nabhavidya.in" data-demo-pass="Teacher@2026">
+            <strong>Gurpreet Sir</strong><span>Teacher · STEM</span>
+          </button>
+          <button type="button" class="demo-chip" data-demo-email="coordinator@nabhavidya.in" data-demo-pass="Admin@2026">
+            <strong>Dr. Navjot</strong><span>Block Admin</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Create Account</button>
+      </div>
+
+      <form id="auth-form" class="stacked-form">
+        <div id="register-fields" class="hidden">
+          <label class="field">
+            <span>Full Name</span>
+            <input type="text" id="auth-name" placeholder="e.g. Sukhmani Kaur" />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Role</span>
+              <select id="auth-role">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Class / Grade</span>
+              <select id="auth-grade">
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8" selected>Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Nabha School</span>
+            <select id="auth-school"></select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" id="auth-email" required placeholder="student@nabhavidya.in" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="auth-password" required placeholder="••••••••" />
+        </label>
+
+        <div id="auth-error" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lesson Reader Drawer / Modal -->
+  <div id="lesson-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card lesson-modal-card">
+      <button class="modal-close" id="close-lesson-modal" aria-label="Close">&times;</button>
+      <div id="lesson-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "nabha-vidya-digital-learning-platform",
+  "version": "1.0.0",
+  "description": "Digital Learning Platform for Rural School Students in Nabha — Backend-driven EdTech system with Express, Node SQLite, JWT RBAC, Offline Sync, Assessments & Analytics",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js",
+    "seed": "node --no-warnings -e \"require('./src/db/database').initDatabase({ forceSeed: true })\"",
+    "test": "node --no-warnings --test tests/api.test.js"
+  },
+  "keywords": [
+    "int222",
+    "nodejs",
+    "express",
+    "sqlite",
+    "edtech",
+    "nabha",
+    "rural-education",
+    "jwt",
+    "offline-first"
+  ],
+  "author": "Nabha Vidya Project",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

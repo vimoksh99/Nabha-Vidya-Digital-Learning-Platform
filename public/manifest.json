@@ -1,0 +1,9 @@
+{
+  "name": "Nabha Vidya — Rural Digital Learning Platform",
+  "short_name": "Nabha Vidya",
+  "description": "Offline-capable bilingual digital learning platform for rural school students in Nabha, Punjab.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F1",
+  "theme_color": "#0E3B2E"
+}
