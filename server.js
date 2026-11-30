@@ -86,9 +86,17 @@ if (require.main === module) {
   const app = createApp();
   app.listen(env.port, () => {
     console.log(`\n  Nabha Vidya Platform running at http://localhost:${env.port}`);
-    console.log(`  Database: ${env.dbPath}`);
-    console.log(`  API Docs & Inspector: http://localhost:${env.port}/#backend\n`);
+    console.log(`  Database: ${env.dbPath}\n`);
   });
 }
 
-module.exports = { createApp };
+let cachedApp;
+function appHandler(req, res) {
+  if (!cachedApp) {
+    cachedApp = createApp();
+  }
+  return cachedApp(req, res);
+}
+appHandler.createApp = createApp;
+
+module.exports = appHandler;

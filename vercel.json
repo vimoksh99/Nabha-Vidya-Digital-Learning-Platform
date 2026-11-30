@@ -6,7 +6,7 @@
       "destination": "/api/index.js"
     },
     {
-      "source": "/((?!css/|js/|manifest\\.json|sw\\.js|index\\.html|api/).*)",
+      "source": "/",
       "destination": "/index.html"
     }
   ]
