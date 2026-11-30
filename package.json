@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Digital Learning Platform for Rural School Students in Nabha — Backend-driven EdTech system with Express, Node SQLite, JWT RBAC, Offline Sync, Assessments & Analytics",
   "main": "server.js",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "start": "node --no-warnings server.js",
     "dev": "node --no-warnings --watch server.js",
